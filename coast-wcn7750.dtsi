@@ -159,7 +159,7 @@
 		vdd-1.8-io-supply = <&L4F>;
 		qcom,vdd-1.8-io-config = <1800000 1800000 0 0 0>;
 		vdd-1.2-io-supply = <&L9F>;
-		qcom,vdd-1.2-io-config = <1200000 1200000 0 0 0>;
+		qcom,vdd-1.2-io-config = <1200000 1200000 20000 0 0>;
 
 		qcom,smem-states = <&coast_wcn7750_smp2p_wlan_1_out 0>,
 				   <&smp2p_wlan_2_out 0>,
