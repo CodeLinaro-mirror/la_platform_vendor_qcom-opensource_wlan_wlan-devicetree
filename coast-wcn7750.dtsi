@@ -175,6 +175,7 @@
 			" {class: wlan_pdc, ss: rf, res: L9F0.m, enable: 1}";
 
 		qcom,qmp = <&aoss_qmp>;
+		qcom,vreg_ol_cpr ="S3B0";
 
 		icnss_cdev_apss: icnss_cdev1 {
 			#cooling-cells = <2>;
