@@ -254,6 +254,7 @@ endif
 ifeq ($(CONFIG_ARCH_SHIKRA),y)
 dtbo-y += shikra-cnss.dtbo
 dtbo-y += shikra-wcn7760-cnss.dtbo
+dtbo-y += shikra-cnss-iqs.dtbo
 endif
 
 ifeq ($(TARGET_SUPPORT),sa510m)
