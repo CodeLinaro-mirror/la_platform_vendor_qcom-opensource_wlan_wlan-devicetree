@@ -51,7 +51,7 @@
 &soc {
 	wlan_wcn7760: qcom,cnss-wcn7760@b0000000 {
 		compatible = "qcom,cnss-cologne";
-		reg = <0xb0000000 0x10000>;
+		reg = <0x0 0xb0000000 0x0 0x10000>;
 		reg-names = "smmu_iova_ipa";
 		qcom,wlan-cbc-enabled;
 		wlan-en-gpio = <&tlmm 117 0>;
@@ -126,7 +126,10 @@
 	};
 };
 
-&pcie4 {
+&pcie4_rp {
+	#address-cells = <3>;
+	#size-cells = <2>;
+
 	cnss_pci0: cnss_pci0 {
 		reg = <0 0 0 0 0>;
 		memory-region = <&cnss_wlan_mem &cnss_pci0_iommu_region_partition>;
