@@ -176,6 +176,11 @@
 
 		qcom,qmp = <&aoss_qmp>;
 
+		/* cpu mask used for wlan tx rx interrupt affinity
+		 * <cpumask_for_rx_interrupts cpumask_for_tx_comp_interrupts>
+		 */
+		wlan-txrx-intr-cpumask = <0x07 0x78>;
+
 		interconnects =
 		<&pcie_noc MASTER_PCIE_0 &pcie_noc SLAVE_ANOC_PCIE_GEM_NOC>,
 		<&gem_noc MASTER_ANOC_PCIE_GEM_NOC &mc_virt SLAVE_EBI1>;
