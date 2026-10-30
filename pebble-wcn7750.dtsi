@@ -237,7 +237,7 @@
 
 		icnss2_iommu_region_partition: icnss2_iommu_region_partition {
 			iommu-addresses = <&icnss2 0x0 0x0 0x0 0xa0000000>,
-				<&icnss2 0x0 0xb0000000 0x0 0x50000000>;
+				<&icnss2 0x0 0xb0000000 0xf 0x50000000>;
 		};
 
 	};
@@ -251,7 +251,7 @@
 
 		direct_link_iommu_region_partition: direct_link_iommu_region_partition {
 			iommu-addresses = <&wlan_direct_link 0x0 0x0 0x0 0xa0000000>,
-				<&wlan_direct_link 0x0 0xb0000000 0x0 0x50000000>;
+				<&wlan_direct_link 0x0 0xb0000000 0xf 0x50000000>;
 		};
 	};
 
