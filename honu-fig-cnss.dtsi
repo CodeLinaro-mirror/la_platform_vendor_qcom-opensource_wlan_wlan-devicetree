@@ -79,19 +79,6 @@
 		reg-names = "smmu_iova_ipa";
 
 		supported-ids = <0x1111>;
-		qcom,wlan-rc-num = <0>;
-		qcom,wlan-ramdump-dynamic = <0x600000>;
-		cnss-enable-self-recovery;
-		qcom,wlan-cbc-enabled;
-		use-pm-domain;
-		qcom,same-dt-multi-dev;
-		qcom,qmp = <&aoss_qmp>;
-		platform-name-required;
-		caldb-rddm-reuse-supported;
-		fig-direct-cx;
-		qcom,wlan;
-		wlan-txrx-intr-cpumask = <0x3 0x30>;
-
 		qcom,wlan-sw-ctrl-gpio = <&tlmm 19 0>;
 		wlan-en-gpio = <&pmh0104_gpios 8 0>;
 		qcom,bt-en-gpio = <&pmh0104_gpios 5 0>;
@@ -105,6 +92,73 @@
 		pinctrl-1 = <&cnss_wlan_en_sleep>;
 		pinctrl-2 = <&cnss_wlan_sw_ctrl_wl_cx>;
 		pinctrl-3 = <&cnss_host_sol_default>;
+		qcom,wlan;
+		qcom,wlan-rc-num = <0>;
+		qcom,wlan-ramdump-dynamic = <0x600000>;
+		cnss-enable-self-recovery;
+		qcom,wlan-cbc-enabled;
+		use-pm-domain;
+		qcom,same-dt-multi-dev;
+		qcom,qmp = <&aoss_qmp>;
+		platform-name-required;
+		caldb-rddm-reuse-supported;
+		cx-mode = <2>;
+		cx-reg-name = "S1J1";
+		qcom,pmic-auto-headroom = <24>;
+		qcom,wake-voltage-drop-adjustment = <0>;
+		qcom,sleep-voltage-drop-adjustment = <0>;
+
+		vdd-wlan-aon-supply = <&L4F>;
+		qcom,vdd-wlan-aon-config = <1800000 1800000 30000 0 1>;
+		vdd-wlan-io12-supply = <&L3F>;
+		qcom,vdd-wlan-io12-config = <1200000 1200000 30000 0 1>;
+		vdd-wlan-cx-supply = <&S1J>;
+		qcom,vdd-wlan-cx-config = <692000 1000000 0 0 1>;
+		vdd-wlan-dig-supply = <&S2J>;
+		qcom,vdd-wlan-dig-config = <892000 1100000 0 0 1>;
+		vdd-wlan-rfa1-supply = <&S3J>;
+		qcom,vdd-wlan-rfa1-config = <1876000 2000000 0 0 1>;
+		vdd-wlan-rfa2-supply = <&S9G>;
+		qcom,vdd-wlan-rfa2-config = <1328000 1400000 0 0 1>;
+		vdd-wlan-ant-share-supply = <&L3K>;
+		qcom,vdd-wlan-ant-share-config = <1256000 1256000 25 0 1>;
+
+		qcom,vreg_pdc_map =
+			"S1J1", "bb",
+			"S2J1", "rf",
+			"S9G0", "rf",
+			"S3J1", "rf";
+
+		qcom,pmu_vreg_map =
+			"VDDD_AON_0P9", "S2J1",
+			"VDDA_RFA_0P9", "S2J1",
+			"VDDA_RFA_1P9", "S3J1",
+			"VDDA_RFA_1P3", "S9G0",
+			"VDDD_WLMX_0P9", "S2J1",
+			"VDDD_WLCX_0P9", "S1J1",
+			"VDDD_BTCX_0P9", "S2J1",
+			"VDDD_BTCMX_0P9", "S2J1",
+			"VDDA_PCIE_0P9", "S9G0",
+			"VDDA_PCIE_1P2", "S9G0";
+
+		qcom,pdc_mode_vote_table =
+			" {class: wlan_pdc, ss: rf, res: L3K1.m, enable: 1}",
+			" {class: wlan_pdc, ss: rf, res: L3K1.m, dwnval: 2}";
+
+		/* Enable Strong PD for FIG WLAN attach on ART */
+		qcom,pdc_init_table =
+			" {class: pmic, bid: 1, sid: 9, addr: 0x9BA0, value: 0x88}";
+
+		/* cpu mask used for wlan tx rx interrupt affinity
+		 * <cpumask_for_rx_interrupts cpumask_for_tx_comp_interrupts>
+		 */
+		wlan-txrx-intr-cpumask = <0x3 0x30>;
+
+		/* PMIC reg & regulator for XOCAL purpose
+		 */
+		nvmem-cells = <&xo_calib_data>;
+		nvmem-cell-names = "xo_calib_reg";
+		wcal-pbs-supply = <&WCAL_PBS>;
 	};
 
 	cnss_iommu_fig: cnss_iommu_fig {
