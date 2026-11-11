@@ -83,7 +83,6 @@
 		qcom,sw-ctrl-gpio = <&tlmm 40 0>;
 		qcom,wlan-sw-ctrl-gpio = <&tlmm 41 0>;
 		wlan-en-gpio = <&tlmm 76 0>;
-		wlan-dev-sol-gpio = <&tlmm 80 0>;
 		cnss-direct-cx-host-sol-init-gpio = <&tlmm 81 0>;
 		/* List of GPIOs to be setup for interrupt wakeup capable */
 		mpm_wake_set_gpios = <40 41>;
