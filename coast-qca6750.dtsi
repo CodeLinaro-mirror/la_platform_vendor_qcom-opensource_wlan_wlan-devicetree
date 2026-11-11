@@ -129,6 +129,7 @@
 					"wlan-ep-powersave-smp2p-out";
 
 		qcom,qmp = <&aoss_qmp>;
+		qcom,vreg_ol_cpr ="S3B0";
 
 		icnss_cdev_apss: icnss_cdev1 {
 			#cooling-cells = <2>;
