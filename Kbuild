@@ -22,6 +22,21 @@ ifeq ($(CONFIG_ARCH_ECHO),y)
 dtbo-y += echo-fig-cnss.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_HONU),y)
+dtbo-y += honu-atp-fig.dtbo
+dtbo-y += honu-atp-peach.dtbo
+dtbo-y += honu-cdp-fig.dtbo
+dtbo-y += honu-cdp-peach.dtbo
+dtbo-y += honu-mtp-fig.dtbo
+dtbo-y += honu-mtp-peach.dtbo
+dtbo-y += honu-omtp-fig.dtbo
+dtbo-y += honu-omtp-peach.dtbo
+dtbo-y += honu-qrd-fig.dtbo
+dtbo-y += honu-qrd-peach.dtbo
+dtbo-y += honu-rcm-fig.dtbo
+dtbo-y += honu-rcm-peach.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_X1P42100),y)
 dtbo-y += x1p42100-kiwi-cnss.dtbo
 dtbo-y += x1p42100-wcn7760-cnss.dtbo
