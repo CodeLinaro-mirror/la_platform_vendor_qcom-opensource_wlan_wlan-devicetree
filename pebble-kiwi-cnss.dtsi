@@ -196,6 +196,7 @@
 			" {class: wlan_pdc, ss: bb, res: pdc, enable: 1}",
 			" {class: wlan_pdc, ss: bb, res: S3C0.v, dwnval: 420}",
 			" {class: wlan_pdc, ss: bb, res: S3C0.v, upval: 940}",
+			" {class: wlan_pdc, ss: bb, res: S3C0.e, enable: 0}",
 			" {class: wlan_pdc, ss: bb, res: S1J1.m, enable: 1}",
 			" {class: wlan_pdc, ss: bb, res: S1J1.v, enable: 1}";
 
@@ -226,7 +227,7 @@
 		cnss_pci0_iommu_region_partition: cnss_pci0_iommu_region_partition {
 			/* address-cells =3 size-cells=2 from pebble-pcie.dtsi */
 			iommu-addresses = <&cnss_pci0 0x0 0x0 0x0 0x0 0x98000000>,
-					  <&cnss_pci0 0x0 0x0 0xB0000000 0x0 0x50000000>;
+					  <&cnss_pci0 0x0 0x0 0xB0000000 0xf 0x50000000>;
 		};
 
 		cnss_kiwi_iommu_group: cnss_kiwi_iommu_group {

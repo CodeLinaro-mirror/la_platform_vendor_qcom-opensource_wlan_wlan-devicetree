@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "honu-peach-cnss.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Honu CDP + Peach WLAN";
+	compatible = "qcom,honu-cdp", "qcom,honu", "qcom,honup-cdp",
+			"qcom,honup", "qcom,cdp";
+	qcom,msm-id = <775 0x10000>, <775 0x20000>;
+	qcom,board-id = <1 0>;
+};

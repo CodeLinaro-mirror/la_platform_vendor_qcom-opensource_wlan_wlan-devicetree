@@ -22,6 +22,21 @@ ifeq ($(CONFIG_ARCH_ECHO),y)
 dtbo-y += echo-fig-cnss.dtbo
 endif
 
+ifeq ($(CONFIG_ARCH_HONU),y)
+dtbo-y += honu-atp-fig.dtbo
+dtbo-y += honu-atp-peach.dtbo
+dtbo-y += honu-cdp-fig.dtbo
+dtbo-y += honu-cdp-peach.dtbo
+dtbo-y += honu-mtp-fig.dtbo
+dtbo-y += honu-mtp-peach.dtbo
+dtbo-y += honu-omtp-fig.dtbo
+dtbo-y += honu-omtp-peach.dtbo
+dtbo-y += honu-qrd-fig.dtbo
+dtbo-y += honu-qrd-peach.dtbo
+dtbo-y += honu-rcm-fig.dtbo
+dtbo-y += honu-rcm-peach.dtbo
+endif
+
 ifeq ($(CONFIG_ARCH_X1P42100),y)
 dtbo-y += x1p42100-kiwi-cnss.dtbo
 dtbo-y += x1p42100-wcn7760-cnss.dtbo
@@ -96,6 +111,7 @@ dtbo-y += sun-peach-cnss.dtbo
 dtbo-y += sun-peach-cnss-v8.dtbo
 dtbo-y += sunp-hdk-peach-cnss-v8.dtbo
 dtbo-y += sunp-rcm-peach-cnss-v8.dtbo
+dtbo-y += sunp-iot-vc-wcn7881-cnss.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_PINEAPPLE),y)
@@ -123,6 +139,10 @@ endif
 ifeq ($(CONFIG_ARCH_WAIPIO),y)
 dtbo-y += waipio-kiwi-cnss.dtbo
 dtbo-y += waipio-qca6490-cnss.dtbo
+endif
+
+ifeq ($(CONFIG_ARCH_DIWALI),y)
+dtbo-y += diwali-qca6750.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_RAVELIN),y)
@@ -226,6 +246,7 @@ endif
 
 ifeq ($(TARGET_SUPPORT),sa525m)
 dtbo-y += sa525m-cnss.dtbo
+dtbo-y += sa525m-cnss-ep.dtbo
 endif
 
 ifeq ($(CONFIG_ARCH_KHAJE),y)
@@ -247,6 +268,8 @@ endif
 
 ifeq ($(CONFIG_ARCH_SHIKRA),y)
 dtbo-y += shikra-cnss.dtbo
+dtbo-y += shikra-wcn7760-cnss.dtbo
+dtbo-y += shikra-cnss-iqs.dtbo
 endif
 
 ifeq ($(TARGET_SUPPORT),sa510m)

@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "honu-fig-cnss.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. Honu QRD + Fig WLAN";
+	compatible = "qcom,honu-qrd", "qcom,honu", "qcom,honup-qrd",
+			"qcom,honup", "qcom,qrd";
+	qcom,msm-id = <775 0x10000>, <775 0x20000>;
+	qcom,board-id = <11 0>, <0x1000B 0x0>, <0x2000B 0x0>, <0x2010B 0x0>, <0x2020B 0x0>;
+};
